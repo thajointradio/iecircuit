@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOX Sports IE Circuit | Inland Empire Basketball Championship Series</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     FOX SPORTS IE CIRCUIT — LANDING PAGE
+     ------------------------------------------------------------
+     EDITING GUIDE (read me first):
+     1. RANKINGS DATA — search for "RANKINGS_DATA" in the <script>
+        block near the bottom. Update team names + points there
+        each week after Blacktop 24/7 / West Coast Warriors send
+        results. No other code needs to change.
+     2. LOGOS — real logo files live in /assets next to this file
+        (blacktop-247.png, fox-sports-am1350.png,
+        west-coast-warriors.png). Swap those files to update
+        branding without touching this HTML.
+     3. PHOTOS — search for "PHOTO SLOT" to swap the CSS-drawn
+        stadium/court background for a real event photo.
+     ============================================================ */
+
+  :root{
+    --navy-deep:#070e1c;
+    --navy:#0b1830;
+    --navy-light:#15294d;
+    --blue:#1f6fd6;
+    --blue-bright:#3a8bff;
+    --gold:#f2c14e;
+    --red:#c8242b;
+    --stone:#cfd6e4;
+    --white:#f5f7fb;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--navy-deep);
+    color:var(--white);
+    font-family:'Oswald',sans-serif;
+    overflow-x:hidden;
+  }
+
+  .display{
+    font-family:'Anton',sans-serif;
+    letter-spacing:1px;
+    text-transform:uppercase;
+  }
+
+  /* stone/distressed text treatment used on major headlines */
+  .stone-text{
+    background:linear-gradient(180deg,#fdfdfd 0%,#c9d2e0 35%,#8d99b3 55%,#fdfdfd 70%,#aab4c8 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    text-shadow:0 2px 0 rgba(0,0,0,.35), 0 6px 18px rgba(0,0,0,.5);
+    filter:contrast(1.1);
+  }
+
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  section{position:relative;}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px;}
+
+  /* ---------------- noise / grain overlay ---------------- */
+  .grain{
+    position:fixed;inset:0;pointer-events:none;opacity:.05;mix-blend-mode:overlay;z-index:999;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  /* ================= HERO ================= */
+  /* sized to its own content (the headline panel) so the photo
+     behind it stays contained to that section, not full-bleed */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 0%, rgba(58,139,255,.18), transparent 60%),
+      linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 55%, var(--navy-deep) 100%);
+    border-bottom:3px solid var(--blue-bright);
+  }
+
+  /* real blacktop court photo, dimmed with a navy scrim so the
+     headline reads cleanly on top while the photo stays visible */
+  .hero-bg{
+    position:absolute;inset:0;z-index:0;
+    background-image:
+      linear-gradient(180deg, rgba(7,14,28,.5) 0%, rgba(7,14,28,.6) 38%, rgba(7,14,28,.88) 76%, rgba(7,14,28,.97) 100%),
+      repeating-linear-gradient(100deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 60px),
+      url('assets/hero-section-main.jpg');
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+  }
+  .palm-row{
+    position:absolute;bottom:0;left:0;right:0;height:140px;z-index:1;opacity:.5;
+    background-repeat:repeat-x;background-position:bottom;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='140'><g fill='%23030712'><path d='M30 140 L34 60 Q10 50 6 30 Q22 38 34 50 Q28 28 36 10 Q44 28 38 50 Q50 36 64 32 Q56 50 36 60 L40 140 Z'/></g></svg>");
+    background-size:240px 140px;
+  }
+
+  /* ================= TOP BANNER (real event photo + logos) ================= */
+  .top-banner{width:100%;background:var(--navy-deep);border-bottom:3px solid var(--blue-bright);}
+  .top-banner img{width:100%;height:auto;display:block;}
+
+  /* LOGO LOCKUPS — real images from /assets */
+  .logo-mark{display:flex;flex-direction:column;align-items:center;gap:8px;}
+  .logo-img{display:block;}
+  .logo-blacktop{height:62px;width:auto;border-radius:8px;box-shadow:0 6px 16px rgba(0,0,0,.45);}
+  .logo-warriors{height:62px;width:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45));}
+  .logo-mark.right small{font-size:9px;letter-spacing:2px;color:var(--stone);}
+
+  .logo-fox-wrap{
+    background:linear-gradient(180deg,#fdfdfd,#d7dee8);border-radius:14px;padding:8px 18px;
+    box-shadow:0 6px 16px rgba(0,0,0,.4), inset 0 -2px 0 rgba(0,0,0,.1);
+  }
+  .logo-fox{height:46px;width:auto;}
+
+  /* angled FOX-style panel divider behind hero headline */
+  .angle-panel{
+    position:relative;z-index:2;margin-top:40px;padding:50px 24px 64px;
+    text-align:center;
+  }
+  .angle-panel::before{
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(135deg, transparent 42%, rgba(31,111,214,.18) 43%, rgba(31,111,214,.18) 57%, transparent 58%);
+  }
+
+  .eyebrow{
+    font-size:13px;letter-spacing:4px;color:var(--gold);font-weight:600;margin-bottom:14px;
+  }
+  .hero-title{font-size:clamp(40px,8vw,92px);line-height:0.98;}
+  .hero-sub{
+    margin-top:18px;font-size:clamp(15px,2.4vw,20px);color:var(--stone);max-width:680px;margin-inline:auto;font-weight:300;
+  }
+  .hero-sub b{color:var(--white);font-weight:600;}
+
+  .hero-ctas{display:flex;gap:16px;justify-content:center;margin-top:34px;flex-wrap:wrap;}
+  .btn{
+    font-family:'Anton',sans-serif;letter-spacing:1px;font-size:15px;padding:14px 30px;border-radius:4px;
+    display:inline-block;cursor:pointer;border:none;transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary{background:linear-gradient(180deg,#3a8bff,#1f6fd6);color:#fff;box-shadow:0 8px 24px rgba(31,111,214,.45);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(31,111,214,.6);}
+  .btn-ghost{background:transparent;border:2px solid var(--stone);color:var(--white);}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold);}
+
+  .stars-row{display:flex;justify-content:center;gap:14px;margin-top:10px;color:var(--gold);font-size:12px;letter-spacing:2px;}
+
+  /* ================= VALUE STRIP ================= */
+  .value-strip{
+    background:var(--navy);
+    border-top:1px solid rgba(255,255,255,.08);
+    border-bottom:1px solid rgba(255,255,255,.08);
+    padding:42px 0;
+  }
+  .value-grid{
+    display:grid;grid-template-columns:repeat(5,1fr);gap:24px;
+  }
+  .value-item{text-align:center;}
+  .value-item .icon{
+    width:54px;height:54px;margin:0 auto 14px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, var(--navy-light), var(--navy-deep));
+    border:2px solid var(--blue-bright);display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 18px rgba(58,139,255,.35);
+  }
+  .value-item .icon svg{width:26px;height:26px;stroke:var(--gold);fill:none;stroke-width:1.8;}
+  .value-item h4{font-family:'Anton';font-size:14px;letter-spacing:1px;margin-bottom:4px;}
+  .value-item p{font-size:12px;color:var(--stone);font-weight:300;}
+
+  /* ================= EXPLAINER ================= */
+  .explainer{padding:90px 0 70px;text-align:center;}
+  .explainer .tag{color:var(--blue-bright);font-size:13px;letter-spacing:4px;font-weight:600;margin-bottom:14px;}
+  .explainer h2{font-size:clamp(30px,5vw,50px);max-width:780px;line-height:1.05;margin:0 auto;}
+  .explainer p{margin:22px auto 0;max-width:700px;color:var(--stone);line-height:1.7;font-weight:300;font-size:16px;}
+  .explainer p + p{margin-top:14px;}
+
+  /* ================= RANKINGS ================= */
+  .rankings{padding:30px 0 100px;background:linear-gradient(180deg,var(--navy-deep),var(--navy) 20%,var(--navy-deep));}
+  .rankings-head{text-align:center;margin-bottom:40px;}
+  .rankings-head .tag{color:var(--gold);font-size:13px;letter-spacing:4px;font-weight:600;margin-bottom:10px;}
+  .rankings-head h2{font-size:clamp(32px,6vw,58px);}
+  .rankings-head p{color:var(--stone);margin-top:12px;font-weight:300;}
+
+  .tabs{
+    display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:36px;
+  }
+  .tab-btn{
+    font-family:'Anton';font-size:14px;letter-spacing:1px;color:var(--stone);
+    background:var(--navy-light);border:1px solid rgba(255,255,255,.12);padding:10px 22px;border-radius:30px;cursor:pointer;
+    transition:all .15s ease;
+  }
+  .tab-btn.active{background:linear-gradient(180deg,#3a8bff,#1f6fd6);color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(31,111,214,.4);}
+  .tab-btn:hover{border-color:var(--blue-bright);}
+
+  .division-panel{display:none;}
+  .division-panel.active{display:block;animation:fade .35s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+  .rank-card{
+    max-width:680px;margin:0 auto;background:var(--navy-light);border:1px solid rgba(255,255,255,.1);
+    border-radius:10px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.4);
+  }
+  .rank-card-head{
+    display:flex;justify-content:space-between;align-items:center;padding:16px 24px;
+    background:linear-gradient(90deg,var(--navy),var(--navy-light));border-bottom:2px solid var(--blue);
+  }
+  .rank-card-head h3{font-family:'Anton';font-size:18px;letter-spacing:1px;}
+  .rank-card-head span{font-size:11px;color:var(--gold);letter-spacing:2px;}
+  table{width:100%;border-collapse:collapse;}
+  thead td{
+    padding:10px 24px;font-size:11px;letter-spacing:2px;color:var(--stone);background:rgba(255,255,255,.03);
+    text-transform:uppercase;
+  }
+  tbody tr{border-top:1px solid rgba(255,255,255,.06);}
+  tbody tr:nth-child(even){background:rgba(255,255,255,.02);}
+  tbody td{padding:14px 24px;font-size:15px;}
+  td.rank-num{
+    font-family:'Anton';color:var(--gold);width:50px;font-size:16px;
+  }
+  td.team-name{font-weight:500;}
+  td.points{text-align:right;color:var(--blue-bright);font-weight:600;}
+  .pending{color:rgba(245,247,251,.35);font-style:italic;font-weight:300;}
+  .rank-foot{padding:14px 24px;font-size:12px;color:var(--stone);border-top:1px solid rgba(255,255,255,.08);text-align:center;}
+
+  /* ================= SPOTLIGHT ================= */
+  .spotlight{padding:90px 0;background:var(--navy);}
+  .spotlight-head{text-align:center;margin-bottom:50px;}
+  .spotlight-head .tag{color:var(--blue-bright);font-size:13px;letter-spacing:4px;font-weight:600;margin-bottom:10px;}
+  .spotlight-head h2{font-size:clamp(30px,5vw,48px);}
+
+  .spotlight-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .spot-card{
+    background:var(--navy-light);border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.08);
+    box-shadow:0 16px 40px rgba(0,0,0,.35);
+  }
+  .spot-media{
+    aspect-ratio:16/9;background:linear-gradient(135deg,var(--navy-deep),var(--navy));
+    display:flex;align-items:center;justify-content:center;position:relative;
+  }
+  .spot-media .play{
+    width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid var(--white);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .spot-media .play::after{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:3px;}
+  .spot-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;}
+  .spot-media .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,14,28,.35),rgba(7,14,28,.75));z-index:1;}
+  .spot-media .play{position:relative;z-index:2;}
+  .spot-card.featured{border:2px solid var(--blue-bright);box-shadow:0 16px 40px rgba(31,111,214,.35);}
+  .spot-card.featured .spot-tag{color:var(--gold);}
+  .watch-link{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-family:'Anton';font-size:12px;letter-spacing:1px;color:var(--blue-bright);}
+  .watch-link:hover{color:var(--gold);}
+  .spot-body{padding:20px 22px;}
+  .spot-tag{font-size:11px;letter-spacing:2px;color:var(--gold);font-weight:600;}
+  .spot-body h4{font-family:'Anton';font-size:18px;margin-top:8px;letter-spacing:.5px;}
+  .spot-body p{font-size:13px;color:var(--stone);margin-top:8px;font-weight:300;line-height:1.5;}
+
+  /* ================= SOCIAL ================= */
+  .social{padding:80px 0;text-align:center;background:linear-gradient(180deg,var(--navy),var(--navy-deep));}
+  .social .tag{color:var(--gold);font-size:13px;letter-spacing:4px;font-weight:600;margin-bottom:10px;}
+  .social h2{font-size:clamp(28px,5vw,46px);margin-bottom:16px;}
+  .social p{color:var(--stone);max-width:560px;margin:0 auto 28px;font-weight:300;}
+  .social-card{
+    max-width:480px;margin:0 auto;background:var(--navy-light);border:1px solid rgba(255,255,255,.1);
+    border-radius:12px;padding:34px;
+  }
+  .social-card .handle{font-family:'Anton';font-size:22px;letter-spacing:1px;color:var(--blue-bright);}
+  .social-card p.note{font-size:12px;color:var(--stone);margin-top:10px;}
+
+  /* ================= SPONSOR / FOOTER ================= */
+  .sponsors{
+    background:var(--navy-deep);border-top:3px solid var(--blue-bright);padding:50px 0 20px;
+  }
+  .sponsor-row{display:flex;justify-content:center;align-items:center;gap:50px;flex-wrap:wrap;margin-bottom:36px;}
+  .sponsor-row .logo-blacktop{height:44px;}
+  .sponsor-row .logo-warriors{height:44px;}
+  .sponsor-row .logo-fox-wrap{padding:6px 14px;}
+  .sponsor-row .logo-fox{height:32px;}
+  footer.bottom{
+    border-top:1px solid rgba(255,255,255,.08);padding:22px 0;text-align:center;color:var(--stone);
+    font-size:12px;font-weight:300;letter-spacing:.5px;
+  }
+  footer.bottom a{color:var(--blue-bright);}
+
+  @media (max-width: 860px){
+    .value-grid{grid-template-columns:repeat(2,1fr);}
+    .spotlight-grid{grid-template-columns:1fr;}
+    .sponsor-row{gap:30px;}
+  }
+  @media (max-width: 560px){
+    table thead{font-size:10px;}
+    tbody td, thead td{padding:10px 14px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<!-- ================= TOP BANNER ================= -->
+<div class="top-banner">
+  <img src="assets/header-banner-rankings.jpg" alt="FOX Sports IE Circuit — Summer Heat, June 27th & 28th — Blacktop 24/7, FOX Sports AM1350, West Coast Warriors">
+</div>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="palm-row"></div>
+
+  <div class="angle-panel">
+    <div class="eyebrow">FOX SPORTS · BLACKTOP 24/7 · WEST COAST WARRIORS</div>
+    <h1 class="hero-title display stone-text">FOX SPORTS<br>IE CIRCUIT</h1>
+    <p class="hero-sub">The Inland Empire's first <b>legitimate ranking circuit</b> for youth club basketball. Every event earns points. Every division climbs the board. Champions get recognized — on air, on FOX Sports AM 1350.</p>
+    <div class="stars-row">★ &nbsp; LAUNCHING AT SUMMER HEAT · JUNE 27–28 &nbsp; ★</div>
+    <div class="hero-ctas">
+      <a href="#rankings" class="btn btn-primary">VIEW RANKINGS</a>
+      <a href="#explainer" class="btn btn-ghost">HOW IT WORKS</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= VALUE STRIP ================= -->
+<section class="value-strip">
+  <div class="wrap value-grid">
+    <div class="value-item">
+      <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg></div>
+      <h4>COMPETE</h4><p>Against the best in the IE</p>
+    </div>
+    <div class="value-item">
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+      <h4>EARN POINTS</h4><p>At every circuit event</p>
+    </div>
+    <div class="value-item">
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M21 7v6h-6"/></svg></div>
+      <h4>CLIMB THE RANKS</h4><p>Weekly updated rankings</p>
+    </div>
+    <div class="value-item">
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2l2.5 6.5L21 9l-5 5 1.5 7L12 17l-5.5 4L8 14 3 9l6.5-.5z"/></svg></div>
+      <h4>GET RECOGNIZED</h4><p>On FOX Sports AM 1350</p>
+    </div>
+    <div class="value-item">
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M5 4h14l-1 7a6 6 0 01-12 0L5 4zM5 4H3a3 3 0 003 4M19 4h2a3 3 0 01-3 4"/></svg></div>
+      <h4>SEASON CHAMPIONS</h4><p>Earn the title. Be remembered.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPLAINER ================= -->
+<section class="explainer" id="explainer">
+  <div class="wrap">
+    <div class="tag">WHY THIS IS DIFFERENT</div>
+    <h2 class="display">NOT ANOTHER TOURNAMENT.<br>A CIRCUIT WORTH PLAYING FOR.</h2>
+    <p>The Inland Empire's youth basketball scene is saturated — new tournaments pop up every week, often stacked on the same dates. The FOX Sports IE Circuit isn't here to add another bracket to the pile.</p>
+    <p>Every Blacktop 24/7 and West Coast Warriors event on the circuit is a <b style="color:var(--white)">ranking event</b>. Teams earn points for participation and performance, points build toward season-long rankings across six divisions, and rankings build toward a championship finale — covered, debated, and promoted on FOX Sports AM 1350 and @IESportsNet.</p>
+    <p>Championship teams and division MVPs get interviewed after every event. As the circuit grows, top performers get invited into the FOX Sports studio for features built around their season.</p>
+  </div>
+</section>
+
+<!-- ================= RANKINGS ================= -->
+<section class="rankings" id="rankings">
+  <div class="wrap">
+    <div class="rankings-head">
+      <div class="tag">UPDATED WEEKLY ON FOX SPORTS AM 1350</div>
+      <h2 class="display stone-text">CIRCUIT RANKINGS</h2>
+      <p>Top 10 in every division. Rankings go live after Summer Heat (June 27–28) and update after each circuit event.</p>
+    </div>
+
+    <div class="tabs" id="tabs"></div>
+    <div id="panels"></div>
+  </div>
+</section>
+
+<!-- ================= SPOTLIGHT ================= -->
+<section class="spotlight">
+  <div class="wrap">
+    <div class="spotlight-head">
+      <div class="tag">CHAMPIONS &amp; MVPS</div>
+      <h2 class="display">FROM THE BLACKTOP TO THE BROADCAST</h2>
+    </div>
+    <div class="spotlight-grid">
+      <div class="spot-card">
+        <!-- stock placeholder thumbnail — swap for a real circuit MVP photo when available -->
+        <div class="spot-media"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3F5AOE4si6i8KhDbxBNe6Si98jk/hf_20260622_004052_5d1b91a9-3d32-4d7d-ba97-d105748b1929.png" alt="Division MVP celebrating on an outdoor court at sunset"><div class="scrim"></div><div class="play"></div></div>
+        <div class="spot-body">
+          <div class="spot-tag">MVP SPOTLIGHT</div>
+          <h4>Division MVP Interviews</h4>
+          <p>Top performers from every division get featured after each circuit stop.</p>
+        </div>
+      </div>
+      <a class="spot-card featured" href="https://youtu.be/9wLAq0T9a_U" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;">
+        <div class="spot-media"><img src="https://img.youtube.com/vi/9wLAq0T9a_U/maxresdefault.jpg" alt="Summer Heat event video thumbnail"><div class="scrim"></div><div class="play"></div></div>
+        <div class="spot-body">
+          <div class="spot-tag">EVENT INFO</div>
+          <h4>Summer Heat — Coming June 27–28</h4>
+          <p>Champion teams and division MVPs will be interviewed on-site for FOX Sports AM 1350.</p>
+          <span class="watch-link">▶ WATCH ON YOUTUBE</span>
+        </div>
+      </a>
+      <div class="spot-card">
+        <!-- stock placeholder thumbnail — swap for a real FOX Sports studio photo when available -->
+        <div class="spot-media"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3F5AOE4si6i8KhDbxBNe6Si98jk/hf_20260622_004317_ba382da2-973c-42c7-9c22-ae9e6bba0146.png" alt="Sports radio studio interview setup"><div class="scrim"></div><div class="play"></div></div>
+        <div class="spot-body">
+          <div class="spot-tag">STUDIO FEATURE</div>
+          <h4>FOX Sports Studio Invites</h4>
+          <p>Standout teams and players earn invitations to the FOX Sports studio as the season builds.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SOCIAL ================= -->
+<section class="social">
+  <div class="wrap">
+    <div class="tag">FOLLOW THE CIRCUIT</div>
+    <h2 class="display">THE DEBATE LIVES ON @IESPORTSNET</h2>
+    <p>Rankings drop, debates start. Follow along for results, reactions, and circuit updates between events.</p>
+    <div class="social-card">
+      <div class="handle">@IESportsNet</div>
+      <p class="note">Live feed embed goes here — connect Instagram/X widget to auto-pull posts.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SPONSORS / FOOTER ================= -->
+<section class="sponsors">
+  <div class="wrap">
+    <div class="sponsor-row">
+      <img class="logo-img logo-blacktop" src="assets/blacktop-247.png" alt="Blacktop 24/7">
+      <div class="logo-fox-wrap"><img class="logo-img logo-fox" src="assets/fox-sports-am1350.png" alt="FOX Sports AM 1350"></div>
+      <img class="logo-img logo-warriors" src="assets/west-coast-warriors.png" alt="West Coast Warriors">
+    </div>
+  </div>
+  <footer class="bottom">
+    Rankings updated weekly on FOX Sports AM 1350 &nbsp;|&nbsp; <a href="https://ie.foxsportsradio.com" target="_blank">ie.foxsportsradio.com</a> &nbsp;|&nbsp; © 2026 IE Sports Net
+  </footer>
+</section>
+
+<script>
+/* ============================================================
+   RANKINGS_DATA — EDIT THIS EACH WEEK
+   Add team + points per division. Leave a slot as null to show
+   "TBD" until that rank is filled. Order top-to-bottom = rank 1-10.
+   ============================================================ */
+const RANKINGS_DATA = {
+  "9U":  [null,null,null,null,null,null,null,null,null,null],
+  "10U": [null,null,null,null,null,null,null,null,null,null],
+  "11U": [null,null,null,null,null,null,null,null,null,null],
+  "12U": [null,null,null,null,null,null,null,null,null,null],
+  "13U": [null,null,null,null,null,null,null,null,null,null],
+  "14U": [null,null,null,null,null,null,null,null,null,null]
+};
+/* Example of a filled slot once results come in:
+   "9U": [ {team:"Inland Elite", points: 120}, {team:"Valley Ballers", points: 98}, ... ]
+*/
+
+const divisions = Object.keys(RANKINGS_DATA);
+const tabsEl = document.getElementById('tabs');
+const panelsEl = document.getElementById('panels');
+
+divisions.forEach((div, i) => {
+  const tab = document.createElement('button');
+  tab.className = 'tab-btn' + (i === 0 ? ' active' : '');
+  tab.textContent = div + ' RANKINGS';
+  tab.dataset.div = div;
+  tab.addEventListener('click', () => selectDivision(div));
+  tabsEl.appendChild(tab);
+
+  const panel = document.createElement('div');
+  panel.className = 'division-panel' + (i === 0 ? ' active' : '');
+  panel.id = 'panel-' + div;
+
+  const rows = RANKINGS_DATA[div].map((entry, idx) => {
+    const rank = idx + 1;
+    if (entry && entry.team) {
+      return `<tr><td class="rank-num">${rank}</td><td class="team-name">${entry.team}</td><td class="points">${entry.points}</td></tr>`;
+    }
+    return `<tr><td class="rank-num">${rank}</td><td class="team-name pending">TBD</td><td class="points pending">—</td></tr>`;
+  }).join('');
+
+  panel.innerHTML = `
+    <div class="rank-card">
+      <div class="rank-card-head">
+        <h3>${div} RANKINGS</h3>
+        <span>TOP 10</span>
+      </div>
+      <table>
+        <thead><tr><td>RANK</td><td>TEAM</td><td style="text-align:right;">POINTS</td></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <div class="rank-foot">Rankings open after Summer Heat — June 27–28, 2026</div>
+    </div>`;
+  panelsEl.appendChild(panel);
+});
+
+function selectDivision(div){
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.div === div));
+  document.querySelectorAll('.division-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + div));
+}
+</script>
+
+</body>
+</html>
