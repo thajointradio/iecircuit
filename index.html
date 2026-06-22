@@ -134,7 +134,7 @@
   .eyebrow{
     font-size:13px;letter-spacing:4px;color:var(--gold);font-weight:600;margin-bottom:14px;
   }
-  .hero-title{font-size:clamp(40px,8vw,92px);line-height:0.98;}
+  .hero-title{font-size:clamp(40px,8vw,92px);line-height:0.98;color:var(--white);text-shadow:0 4px 24px rgba(0,0,0,.6);}
   .hero-sub{
     margin-top:18px;font-size:clamp(15px,2.4vw,20px);color:var(--stone);max-width:680px;margin-inline:auto;font-weight:300;
   }
@@ -179,6 +179,46 @@
   .explainer h2{font-size:clamp(30px,5vw,50px);max-width:780px;line-height:1.05;margin:0 auto;}
   .explainer p{margin:22px auto 0;max-width:700px;color:var(--stone);line-height:1.7;font-weight:300;font-size:16px;}
   .explainer p + p{margin-top:14px;}
+
+  /* ---------------- HOW POINTS WORK (scoring breakdown) ---------------- */
+  .how-it-works{text-align:left;margin-top:70px;}
+  .hiw-head{text-align:center;margin-bottom:40px;}
+  .hiw-head h3{font-size:clamp(22px,4vw,32px);margin-top:10px;letter-spacing:.5px;}
+  .hiw-intro{margin-top:14px;color:var(--stone);max-width:620px;margin-inline:auto;font-weight:300;line-height:1.6;}
+
+  .hiw-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:50px;}
+  .hiw-tier{background:var(--navy-light);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:24px 22px;}
+  .hiw-tier.featured-tier{border-color:var(--blue-bright);box-shadow:0 12px 30px rgba(31,111,214,.3);}
+  .hiw-tier-label{font-family:'Anton';font-size:14px;letter-spacing:1px;color:var(--gold);margin-bottom:10px;}
+  .hiw-note{font-size:12px;color:var(--stone);font-weight:300;margin-bottom:14px;line-height:1.5;}
+  .hiw-points{list-style:none;margin:0 0 16px;padding:0;}
+  .hiw-points li{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;padding:8px 0;border-top:1px solid rgba(255,255,255,.06);}
+  .hiw-points li:first-child{border-top:none;}
+  .hiw-points .check{color:var(--blue-bright);margin-right:6px;}
+  .hiw-points strong{color:var(--white);font-family:'Anton';font-size:13px;letter-spacing:.5px;white-space:nowrap;}
+  .hiw-example{background:rgba(58,139,255,.12);border:1px solid rgba(58,139,255,.3);border-radius:6px;padding:10px 14px;font-size:13px;color:var(--stone);text-align:center;}
+  .hiw-example strong{color:var(--gold);font-family:'Anton';}
+
+  .hiw-breakdown{max-width:560px;margin:0 auto 50px;background:var(--navy-light);border:1px solid rgba(255,255,255,.1);border-radius:10px;overflow:hidden;}
+  .hiw-breakdown-head{padding:16px 22px;border-bottom:2px solid var(--blue);background:linear-gradient(90deg,var(--navy),var(--navy-light));}
+  .hiw-breakdown-head .tag{margin:0;}
+  .hiw-row{display:flex;justify-content:space-between;gap:16px;padding:10px 22px;font-size:14px;color:var(--stone);border-top:1px solid rgba(255,255,255,.06);}
+  .hiw-row span:last-child{color:var(--white);font-weight:600;white-space:nowrap;}
+  .hiw-row.subtotal{background:rgba(255,255,255,.03);}
+  .hiw-row.subtotal span{color:var(--white);font-weight:600;}
+  .hiw-row.total{background:rgba(242,193,78,.12);border-top:2px solid var(--gold);}
+  .hiw-row.total span{font-family:'Anton';color:var(--gold);font-size:16px;letter-spacing:.5px;}
+
+  .hiw-rewards{text-align:center;margin-bottom:30px;}
+  .hiw-rewards-label{font-family:'Anton';font-size:13px;letter-spacing:2px;color:var(--blue-bright);margin-bottom:16px;}
+  .hiw-reward-list{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;}
+  .hiw-reward-list li{background:var(--navy-light);border:1px solid rgba(255,255,255,.1);border-radius:30px;padding:8px 18px;font-size:13px;color:var(--white);}
+
+  .hiw-tagline{text-align:center;font-family:'Anton';font-size:clamp(15px,2.2vw,19px);letter-spacing:.5px;color:var(--gold);margin-top:6px;}
+
+  @media (max-width:860px){
+    .hiw-tiers{grid-template-columns:1fr;}
+  }
 
   /* ================= RANKINGS ================= */
   .rankings{padding:30px 0 100px;background:linear-gradient(180deg,var(--navy-deep),var(--navy) 20%,var(--navy-deep));}
@@ -314,7 +354,7 @@
 
   <div class="angle-panel">
     <div class="eyebrow">FOX SPORTS · BLACKTOP 24/7 · WEST COAST WARRIORS</div>
-    <h1 class="hero-title display stone-text">FOX SPORTS<br>IE CIRCUIT</h1>
+    <h1 class="hero-title display">TOP 10 RANKINGS<br>IE CIRCUIT</h1>
     <p class="hero-sub">The Inland Empire's first <b>legitimate ranking circuit</b> for youth club basketball. Every event earns points. Every division climbs the board. Champions get recognized — on air, on FOX Sports AM 1350.</p>
     <div class="stars-row">★ &nbsp; LAUNCHING AT SUMMER HEAT · JUNE 27–28 &nbsp; ★</div>
     <div class="hero-ctas">
@@ -358,6 +398,69 @@
     <p>The Inland Empire's youth basketball scene is saturated — new tournaments pop up every week, often stacked on the same dates. The FOX Sports IE Circuit isn't here to add another bracket to the pile.</p>
     <p>Every Blacktop 24/7 and West Coast Warriors event on the circuit is a <b style="color:var(--white)">ranking event</b>. Teams earn points for participation and performance, points build toward season-long rankings across six divisions, and rankings build toward a championship finale — covered, debated, and promoted on FOX Sports AM 1350 and @IESportsNet.</p>
     <p>Championship teams and division MVPs get interviewed after every event. As the circuit grows, top performers get invited into the FOX Sports studio for features built around their season.</p>
+
+    <div class="how-it-works">
+      <div class="hiw-head">
+        <div class="tag">HOW POINTS WORK</div>
+        <h3 class="display">IE TOP 25 RANKINGS — POINT SYSTEM</h3>
+        <p class="hiw-intro">Teams earn points throughout each tournament based on participation, wins, championships, and strength of competition.</p>
+      </div>
+
+      <div class="hiw-tiers">
+        <div class="hiw-tier">
+          <div class="hiw-tier-label">POOL PLAY &amp; CONSOLATION</div>
+          <ul class="hiw-points">
+            <li><span><span class="check">✓</span>Play in a Game</span><strong>10 PTS</strong></li>
+            <li><span><span class="check">✓</span>Win a Game</span><strong>20 PTS</strong></li>
+          </ul>
+          <div class="hiw-example">Play (10) + Win (20) = <strong>30 pts</strong></div>
+        </div>
+
+        <div class="hiw-tier featured-tier">
+          <div class="hiw-tier-label">CHAMPIONSHIP BRACKET BONUS</div>
+          <p class="hiw-note">Teams that advance face the top competition in the division and earn bonus points.</p>
+          <ul class="hiw-points">
+            <li><span><span class="check">✓</span>Play a Bracket Game</span><strong>20 PTS</strong></li>
+            <li><span><span class="check">✓</span>Win a Bracket Game</span><strong>30 PTS</strong></li>
+          </ul>
+          <div class="hiw-example">Play (20) + Win (30) = <strong>50 pts</strong></div>
+        </div>
+
+        <div class="hiw-tier">
+          <div class="hiw-tier-label">CHAMPIONSHIP GAME</div>
+          <p class="hiw-note">Championship winners receive the highest point value available.</p>
+          <ul class="hiw-points">
+            <li><span><span class="check">✓</span>Play the Championship</span><strong>20 PTS</strong></li>
+            <li><span><span class="check">✓</span>Win the Championship</span><strong>50 PTS</strong></li>
+          </ul>
+          <div class="hiw-example">Play (20) + Win (50) = <strong>70 pts</strong></div>
+        </div>
+      </div>
+
+      <div class="hiw-breakdown">
+        <div class="hiw-breakdown-head"><span class="tag">EXAMPLE — TOURNAMENT CHAMPION</span></div>
+        <div class="hiw-row"><span>Pool Play — Game 1 (Win)</span><span>30 pts</span></div>
+        <div class="hiw-row"><span>Pool Play — Game 2 (Win)</span><span>30 pts</span></div>
+        <div class="hiw-row"><span>Pool Play — Game 3 (Win)</span><span>30 pts</span></div>
+        <div class="hiw-row subtotal"><span>Pool Play Total (3–0)</span><span>90 pts</span></div>
+        <div class="hiw-row"><span>Championship Bracket Semifinal (Play + Win)</span><span>50 pts</span></div>
+        <div class="hiw-row"><span>Championship Game (Play + Win)</span><span>70 pts</span></div>
+        <div class="hiw-row total"><span>TOTAL TOURNAMENT POINTS</span><span>210 pts</span></div>
+      </div>
+
+      <div class="hiw-rewards">
+        <p class="hiw-rewards-label">THE RANKINGS REWARD</p>
+        <ul class="hiw-reward-list">
+          <li>Participation</li>
+          <li>Winning</li>
+          <li>Advancing to the Championship Bracket</li>
+          <li>Winning Championships</li>
+          <li>Consistent performance throughout the season</li>
+        </ul>
+      </div>
+
+      <p class="hiw-tagline">Every game matters. Every win matters. Every championship matters.</p>
+    </div>
   </div>
 </section>
 
