@@ -327,10 +327,74 @@
   }
   footer.bottom a{color:var(--blue-bright);}
 
+  /* ================= GENDER TOGGLE ================= */
+  .gender-toggle{
+    display:flex;justify-content:center;margin:0 auto 36px;
+    max-width:380px;border:2px solid var(--blue-bright);border-radius:6px;overflow:hidden;
+  }
+  .gender-btn{
+    flex:1;font-family:'Anton';font-size:20px;letter-spacing:2px;padding:16px 10px;
+    cursor:pointer;border:none;background:var(--navy-light);color:var(--stone);
+    transition:all .18s ease;text-align:center;
+  }
+  .gender-btn:first-child{border-right:2px solid var(--blue-bright);}
+  .gender-btn.active{background:linear-gradient(180deg,#3a8bff,#1f6fd6);color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2);}
+  .gender-btn:not(.active):hover{background:var(--navy);color:var(--white);}
+  .gender-label{
+    display:flex;justify-content:center;align-items:center;gap:10px;margin-bottom:18px;
+    font-family:'Anton';font-size:13px;letter-spacing:3px;color:var(--gold);
+  }
+  .gender-label::before,.gender-label::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.1);}
+
+  /* ================= CONTACT / REGISTRATION ================= */
+  .contact{padding:90px 0;background:linear-gradient(180deg,var(--navy-deep),var(--navy) 30%,var(--navy-deep));}
+  .contact-head{text-align:center;margin-bottom:50px;}
+  .contact-head .tag{color:var(--gold);font-size:13px;letter-spacing:4px;font-weight:600;margin-bottom:10px;}
+  .contact-head h2{font-size:clamp(30px,5vw,52px);}
+  .contact-head p{color:var(--stone);max-width:640px;margin:18px auto 0;font-weight:300;line-height:1.7;font-size:16px;}
+  .contact-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px;}
+
+  .contact-form-wrap{
+    max-width:700px;margin:0 auto;
+    background:var(--navy-light);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:44px 40px;
+    box-shadow:0 20px 50px rgba(0,0,0,.4);
+  }
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px;}
+  .form-group{display:flex;flex-direction:column;gap:8px;}
+  .form-group.full{grid-column:1/-1;}
+  .form-label{font-size:11px;letter-spacing:2px;color:var(--gold);font-weight:600;}
+  .form-input,.form-select,.form-textarea{
+    background:var(--navy);border:1px solid rgba(255,255,255,.15);border-radius:6px;
+    color:var(--white);font-family:'Oswald',sans-serif;font-size:15px;padding:12px 16px;
+    width:100%;transition:border-color .15s ease;
+  }
+  .form-input:focus,.form-select:focus,.form-textarea:focus{
+    outline:none;border-color:var(--blue-bright);box-shadow:0 0 0 3px rgba(58,139,255,.15);
+  }
+  .form-select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' stroke='%233a8bff' stroke-width='2' fill='none'/></svg>");background-repeat:no-repeat;background-position:right 14px center;}
+  .form-select option{background:var(--navy-deep);}
+  .form-textarea{min-height:100px;resize:vertical;line-height:1.5;}
+  .form-submit{
+    width:100%;margin-top:10px;font-family:'Anton';font-size:16px;letter-spacing:2px;
+    padding:17px;background:linear-gradient(180deg,#3a8bff,#1f6fd6);color:#fff;border:none;
+    border-radius:6px;cursor:pointer;box-shadow:0 8px 24px rgba(31,111,214,.45);
+    transition:transform .15s ease,box-shadow .15s ease;
+  }
+  .form-submit:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(31,111,214,.6);}
+
+  .contact-alt{text-align:center;margin-top:32px;color:var(--stone);font-size:13px;font-weight:300;}
+  .contact-alt a{color:var(--blue-bright);}
+  .contact-alt strong{color:var(--white);font-weight:600;}
+
   @media (max-width: 860px){
     .value-grid{grid-template-columns:repeat(2,1fr);}
     .spotlight-grid{grid-template-columns:1fr;}
     .sponsor-row{gap:30px;}
+  }
+  @media (max-width: 640px){
+    .form-row{grid-template-columns:1fr;}
+    .contact-form-wrap{padding:30px 20px;}
+    .gender-btn{font-size:16px;padding:14px 8px;}
   }
   @media (max-width: 560px){
     table thead{font-size:10px;}
@@ -359,7 +423,7 @@
     <div class="stars-row">★ &nbsp; LAUNCHING AT SUMMER HEAT · JUNE 27–28 &nbsp; ★</div>
     <div class="hero-ctas">
       <a href="#rankings" class="btn btn-primary">VIEW RANKINGS</a>
-      <a href="#explainer" class="btn btn-ghost">HOW IT WORKS</a>
+      <a href="#register" class="btn btn-ghost">REGISTER YOUR TEAM</a>
     </div>
   </div>
 </header>
@@ -473,8 +537,25 @@
       <p>Top 10 in every division. Rankings go live after Summer Heat (June 27–28) and update after each circuit event.</p>
     </div>
 
-    <div class="tabs" id="tabs"></div>
-    <div id="panels"></div>
+    <!-- BOYS / GIRLS GENDER TOGGLE -->
+    <div class="gender-toggle">
+      <button class="gender-btn active" id="btn-boys" onclick="selectGender('boys')">BOYS</button>
+      <button class="gender-btn" id="btn-girls" onclick="selectGender('girls')">GIRLS</button>
+    </div>
+
+    <!-- BOYS MODULE -->
+    <div id="boys-module">
+      <div class="gender-label">BOYS CIRCUIT RANKINGS</div>
+      <div class="tabs" id="tabs-boys"></div>
+      <div id="panels-boys"></div>
+    </div>
+
+    <!-- GIRLS MODULE -->
+    <div id="girls-module" style="display:none;">
+      <div class="gender-label">GIRLS CIRCUIT RANKINGS</div>
+      <div class="tabs" id="tabs-girls"></div>
+      <div id="panels-girls"></div>
+    </div>
   </div>
 </section>
 
@@ -530,6 +611,89 @@
   </div>
 </section>
 
+<!-- ================= CONTACT / REGISTRATION ================= -->
+<section class="contact" id="register">
+  <div class="wrap">
+    <div class="contact-head">
+      <div class="tag">JOIN THE CIRCUIT</div>
+      <h2 class="display">REGISTER YOUR TEAM.<br>EARN YOUR SPOT.</h2>
+      <p>The FOX Sports IE Circuit is open to club teams competing in the Inland Empire and surrounding areas. Register below and a circuit coordinator will reach out with event schedules, registration fees, and division placement. Don't just play tournaments — build a legacy.</p>
+      <div class="contact-ctas">
+        <a href="#register" class="btn btn-primary">REGISTER NOW</a>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         FORM SETUP — FORMSPREE (free, no backend required)
+         1. Go to https://formspree.io and create a free account
+         2. Create a new form and copy your endpoint (looks like:
+            https://formspree.io/f/xyzabcde)
+         3. Replace the action URL below with your Formspree endpoint
+         Submissions will go directly to your email inbox.
+         ============================================================ -->
+    <form class="contact-form-wrap" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="team-name">TEAM NAME *</label>
+          <input class="form-input" type="text" id="team-name" name="team_name" placeholder="e.g. IE Ballers" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="coach-name">COACH / CONTACT NAME *</label>
+          <input class="form-input" type="text" id="coach-name" name="coach_name" placeholder="Full name" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="division">AGE DIVISION *</label>
+          <select class="form-select" id="division" name="division" required>
+            <option value="" disabled selected>Select division…</option>
+            <option value="9U">9U</option>
+            <option value="10U">10U</option>
+            <option value="11U">11U</option>
+            <option value="12U">12U</option>
+            <option value="13U">13U</option>
+            <option value="14U">14U</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="gender">GENDER DIVISION *</label>
+          <select class="form-select" id="gender" name="gender" required>
+            <option value="" disabled selected>Select…</option>
+            <option value="Boys">Boys</option>
+            <option value="Girls">Girls</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="email">EMAIL ADDRESS *</label>
+          <input class="form-input" type="email" id="email" name="email" placeholder="coach@example.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="phone">PHONE NUMBER</label>
+          <input class="form-input" type="tel" id="phone" name="phone" placeholder="(909) 555-0100">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group full">
+          <label class="form-label" for="message">ANYTHING ELSE? (QUESTIONS, NOTES)</label>
+          <textarea class="form-textarea" id="message" name="message" placeholder="How many teams are you registering? Any scheduling needs? Let us know…"></textarea>
+        </div>
+      </div>
+
+      <button type="submit" class="form-submit">SUBMIT REGISTRATION →</button>
+    </form>
+
+    <div class="contact-alt">
+      Prefer to reach out directly? Email us at <a href="mailto:thajointradio@gmail.com">thajointradio@gmail.com</a><br>
+      or call <strong>FOX Sports AM 1350</strong> — the #1 sports talk show in the Inland Empire.
+    </div>
+  </div>
+</section>
+
 <!-- ================= SPONSORS / FOOTER ================= -->
 <section class="sponsors">
   <div class="wrap">
@@ -546,11 +710,26 @@
 
 <script>
 /* ============================================================
-   RANKINGS_DATA — EDIT THIS EACH WEEK
-   Add team + points per division. Leave a slot as null to show
-   "TBD" until that rank is filled. Order top-to-bottom = rank 1-10.
+   RANKINGS — WEEKLY UPDATE GUIDE
+   ─────────────────────────────────────────────────────────────
+   Edit RANKINGS_DATA_BOYS and RANKINGS_DATA_GIRLS below after
+   each event. Each division is an array of 10 slots (rank 1-10).
+
+   Leave a slot as  null  to show "TBD" for that rank.
+
+   To fill a slot once results come in, replace null with:
+     { team: "Team Name", points: 120 }
+
+   Example (9U boys after first event):
+     "9U": [
+       { team: "Inland Elite",    points: 210 },
+       { team: "Valley Ballers",  points: 170 },
+       null, null, null, null, null, null, null, null
+     ]
    ============================================================ */
-const RANKINGS_DATA = {
+
+/* ── BOYS ─────────────────────────────────────────────────── */
+const RANKINGS_DATA_BOYS = {
   "9U":  [null,null,null,null,null,null,null,null,null,null],
   "10U": [null,null,null,null,null,null,null,null,null,null],
   "11U": [null,null,null,null,null,null,null,null,null,null],
@@ -558,53 +737,77 @@ const RANKINGS_DATA = {
   "13U": [null,null,null,null,null,null,null,null,null,null],
   "14U": [null,null,null,null,null,null,null,null,null,null]
 };
-/* Example of a filled slot once results come in:
-   "9U": [ {team:"Inland Elite", points: 120}, {team:"Valley Ballers", points: 98}, ... ]
-*/
 
-const divisions = Object.keys(RANKINGS_DATA);
-const tabsEl = document.getElementById('tabs');
-const panelsEl = document.getElementById('panels');
+/* ── GIRLS ────────────────────────────────────────────────── */
+const RANKINGS_DATA_GIRLS = {
+  "9U":  [null,null,null,null,null,null,null,null,null,null],
+  "10U": [null,null,null,null,null,null,null,null,null,null],
+  "11U": [null,null,null,null,null,null,null,null,null,null],
+  "12U": [null,null,null,null,null,null,null,null,null,null],
+  "13U": [null,null,null,null,null,null,null,null,null,null],
+  "14U": [null,null,null,null,null,null,null,null,null,null]
+};
 
-divisions.forEach((div, i) => {
-  const tab = document.createElement('button');
-  tab.className = 'tab-btn' + (i === 0 ? ' active' : '');
-  tab.textContent = div + ' RANKINGS';
-  tab.dataset.div = div;
-  tab.addEventListener('click', () => selectDivision(div));
-  tabsEl.appendChild(tab);
+/* ── BUILD RANKINGS ENGINE ────────────────────────────────── */
+function buildRankings(data, tabsId, panelsId, suffix) {
+  const divisions = Object.keys(data);
+  const tabsEl   = document.getElementById(tabsId);
+  const panelsEl = document.getElementById(panelsId);
 
-  const panel = document.createElement('div');
-  panel.className = 'division-panel' + (i === 0 ? ' active' : '');
-  panel.id = 'panel-' + div;
+  divisions.forEach((div, i) => {
+    const key = div + '-' + suffix;
 
-  const rows = RANKINGS_DATA[div].map((entry, idx) => {
-    const rank = idx + 1;
-    if (entry && entry.team) {
-      return `<tr><td class="rank-num">${rank}</td><td class="team-name">${entry.team}</td><td class="points">${entry.points}</td></tr>`;
-    }
-    return `<tr><td class="rank-num">${rank}</td><td class="team-name pending">TBD</td><td class="points pending">—</td></tr>`;
-  }).join('');
+    const tab = document.createElement('button');
+    tab.className   = 'tab-btn' + (i === 0 ? ' active' : '');
+    tab.textContent = div + ' RANKINGS';
+    tab.dataset.div = key;
+    tab.addEventListener('click', () => selectDivision(key, suffix));
+    tabsEl.appendChild(tab);
 
-  panel.innerHTML = `
-    <div class="rank-card">
-      <div class="rank-card-head">
-        <h3>${div} RANKINGS</h3>
-        <span>TOP 10</span>
-      </div>
-      <table>
-        <thead><tr><td>RANK</td><td>TEAM</td><td style="text-align:right;">POINTS</td></tr></thead>
-        <tbody>${rows}</tbody>
-      </table>
-      <div class="rank-foot">Rankings open after Summer Heat — June 27–28, 2026</div>
-    </div>`;
-  panelsEl.appendChild(panel);
-});
+    const panel = document.createElement('div');
+    panel.className = 'division-panel' + (i === 0 ? ' active' : '');
+    panel.id = 'panel-' + key;
 
-function selectDivision(div){
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.div === div));
-  document.querySelectorAll('.division-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + div));
+    const rows = data[div].map((entry, idx) => {
+      const rank = idx + 1;
+      if (entry && entry.team) {
+        return `<tr><td class="rank-num">${rank}</td><td class="team-name">${entry.team}</td><td class="points">${entry.points}</td></tr>`;
+      }
+      return `<tr><td class="rank-num">${rank}</td><td class="team-name pending">TBD</td><td class="points pending">—</td></tr>`;
+    }).join('');
+
+    panel.innerHTML = `
+      <div class="rank-card">
+        <div class="rank-card-head">
+          <h3>${div} RANKINGS</h3>
+          <span>TOP 10</span>
+        </div>
+        <table>
+          <thead><tr><td>RANK</td><td>TEAM</td><td style="text-align:right;">POINTS</td></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+        <div class="rank-foot">Rankings open after Summer Heat — June 27–28, 2026</div>
+      </div>`;
+    panelsEl.appendChild(panel);
+  });
 }
+
+function selectDivision(key, suffix) {
+  document.querySelectorAll(`#tabs-${suffix} .tab-btn`).forEach(b =>
+    b.classList.toggle('active', b.dataset.div === key));
+  document.querySelectorAll(`#panels-${suffix} .division-panel`).forEach(p =>
+    p.classList.toggle('active', p.id === 'panel-' + key));
+}
+
+function selectGender(gender) {
+  document.getElementById('boys-module').style.display  = gender === 'boys'  ? '' : 'none';
+  document.getElementById('girls-module').style.display = gender === 'girls' ? '' : 'none';
+  document.getElementById('btn-boys').classList.toggle('active',  gender === 'boys');
+  document.getElementById('btn-girls').classList.toggle('active', gender === 'girls');
+}
+
+buildRankings(RANKINGS_DATA_BOYS,  'tabs-boys',  'panels-boys',  'boys');
+buildRankings(RANKINGS_DATA_GIRLS, 'tabs-girls', 'panels-girls', 'girls');
 </script>
 
 </body>
